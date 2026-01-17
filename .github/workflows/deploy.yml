@@ -1,0 +1,47 @@
+name: Deploy Frontend to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['frontend/**', '.github/workflows/deploy.yml']
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+          cache-dependency-path: 'frontend/package-lock.json'
+      
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: npm install
+      
+      - name: Build production bundle
+        working-directory: ./frontend
+        run: npm run build
+        env:
+          REACT_APP_API_URL: 'https://zero-point-planner-api.onrender.com'
+      
+      - name: Deploy to GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./frontend/dist
+          cname: zero-point-planner.local
+
+      - name: Deployment summary
+        run: |
+          echo "✅ Frontend build successful!"
+          echo "📦 Artifact: frontend/dist/"
+          echo "🚀 GitHub Pages: https://${{ github.repository_owner }}.github.io/zero-point-planner"

@@ -1,0 +1,25 @@
+# Python
+[*.py]
+max_line_length = 100
+indent_size = 4
+indent_style = space
+
+# JavaScript/React
+[*.{js,jsx}]
+max_line_length = 100
+indent_size = 2
+indent_style = space
+
+# YAML
+[*.{yml,yaml}]
+indent_size = 2
+indent_style = space
+
+# JSON
+[*.json]
+indent_size = 2
+indent_style = space
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
